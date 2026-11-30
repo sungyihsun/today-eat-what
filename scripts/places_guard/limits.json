@@ -1,0 +1,8 @@
+{
+  "_note": "Monthly call caps enforced by sitecustomize.py (counted per month, America/Los_Angeles, same reset moment as Google's free usage). Keep each at or below ~90% of the SKU's free monthly cap shown on https://developers.google.com/maps/billing-and-pricing/pricing . Enterprise-level SKUs (Text Search / Place Details with rating, hours, phone, parking fields) have 1,000 free per month; Essentials 10,000; Pro 5,000. Calls are counted conservatively: every Text Search is counted against text_search, every Place Details against details, every photo media request against photo.",
+  "text_search": 900,
+  "details": 900,
+  "photo": 9000,
+  "other": 0,
+  "per_run": 600
+}

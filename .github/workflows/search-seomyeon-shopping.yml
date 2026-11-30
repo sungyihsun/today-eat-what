@@ -24,6 +24,9 @@ jobs:
       - name: Search 逛街/景點/母嬰用品 candidates near 西面
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/scripts/places_guard
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           test -n "$GOOGLE_PLACES_API_KEY"
           python3 scripts/busan-trip/search_seomyeon_shopping.py
@@ -31,6 +34,9 @@ jobs:
       - name: Pick final 逛街/景點 and fetch details
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/scripts/places_guard
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           # 母嬰用品 deliberately excluded here — two rounds (7 Korean query
           # phrasings total, plus the baby_store type) turned up zero genuine

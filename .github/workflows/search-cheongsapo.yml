@@ -24,6 +24,9 @@ jobs:
       - name: Search 靑沙浦 candidates
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/scripts/places_guard
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           test -n "$GOOGLE_PLACES_API_KEY"
           python3 scripts/busan-trip/search_cheongsapo.py
@@ -31,6 +34,9 @@ jobs:
       - name: Pick final list and fetch details
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/scripts/places_guard
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           # Hand-picked from 33 餐廳 candidates: genuine meal restaurants
           # (noodles / grilled eel & scallop / seafood / Japanese eel),

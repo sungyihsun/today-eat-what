@@ -1,10 +1,8 @@
 name: Search restaurant candidates
 
+# Manual only (was: on every push to DEV, which spent Google Places calls on each push — ~180 runs).
+# Places calls are also capped monthly by scripts/places_guard.
 on:
-  push:
-    branches: [DEV]
-    paths-ignore:
-      - candidate-results/**
   workflow_dispatch:
 
 permissions:
@@ -22,6 +20,9 @@ jobs:
       - name: Search Google Places candidates
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/scripts/places_guard
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           ADD_RESTAURANT_CANDIDATES_PATH: ${{ runner.temp }}/candidates.json
         run: |
           test -n "$GOOGLE_PLACES_API_KEY"

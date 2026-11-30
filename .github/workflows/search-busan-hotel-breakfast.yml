@@ -24,6 +24,9 @@ jobs:
       - name: Resolve hotel and search nearby breakfast candidates
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/scripts/places_guard
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           test -n "$GOOGLE_PLACES_API_KEY"
           python3 scripts/busan-trip/search_busan_hotel_breakfast.py
@@ -31,6 +34,9 @@ jobs:
       - name: Pick final 5 and fetch details
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/scripts/places_guard
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           # Hand-picked after reviewing all 47 candidates: the korean_restaurant
           # type batch pulled in a lot of BBQ/dinner-oriented 燒肉/烤肉 places

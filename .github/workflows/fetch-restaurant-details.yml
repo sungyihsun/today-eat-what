@@ -35,6 +35,9 @@ jobs:
       - name: Fetch details for the picks
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/scripts/places_guard
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           ADD_RESTAURANT_FINAL_LIST_PATH: ${{ runner.temp }}/final_list.json
           ADD_RESTAURANT_DETAILS_PATH: ${{ runner.temp }}/details.json
         run: |

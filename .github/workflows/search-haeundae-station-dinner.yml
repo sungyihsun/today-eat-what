@@ -24,6 +24,9 @@ jobs:
       - name: Resolve station and search nearby dinner candidates
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/scripts/places_guard
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           test -n "$GOOGLE_PLACES_API_KEY"
           python3 scripts/busan-trip/search_haeundae_station_dinner.py
@@ -31,6 +34,9 @@ jobs:
       - name: Pick final 8 and fetch details
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/scripts/places_guard
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           # Hand-picked from the 61 raw candidates: closest, highest-quality,
           # and deliberately not all-BBQ (fish cake / stone-pot / pork-soup /

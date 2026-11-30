@@ -28,6 +28,9 @@ jobs:
       - name: Resolve named places
         env:
           GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/scripts/places_guard
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           NAMED_PLACES_IN: candidate-results/fukuoka-nearby-queries.json
           NAMED_PLACES_OUT: candidate-results/fukuoka-nearby-details.json
         run: |
