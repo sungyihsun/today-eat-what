@@ -1,0 +1,73 @@
+name: Mirror restaurant photos to Supabase Storage
+
+# Google's photo URLs expire after ~2-4 weeks. This copies every photo that is still on googleusercontent.com
+# into our own public Supabase Storage bucket and rewrites index.html + the CSV to use the copies, then imports
+# the CSV so the live database matches. Re-runnable (only not-yet-mirrored URLs are touched).
+# Trigger: commit candidate-results/photo-mirror-trigger.txt to DEV, or run manually.
+# Never touches PRD: DEV is committed and QAS is fast-forwarded; PRD goes live only when promoted by hand.
+on:
+  push:
+    branches: [DEV]
+    paths:
+      - candidate-results/photo-mirror-trigger.txt
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror-photos
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: DEV
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Pillow
+        run: pip install --quiet pillow
+      - name: Mirror photos
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          test -n "$SUPABASE_URL" && test -n "$SUPABASE_SERVICE_ROLE_KEY"
+          python3 scripts/mirror_photos.py
+      - name: Validate index.html syntax
+        run: |
+          python3 -c "
+          import re
+          html = open('index.html', encoding='utf-8').read()
+          open('/tmp/extracted.js','w',encoding='utf-8').write(re.search(r'<script>(.*)</script>', html, re.S).group(1))
+          "
+          node --check /tmp/extracted.js
+      - name: Commit to DEV and fast-forward QAS
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html supabase/restaurants-import.csv candidate-results/photo-mirror-report.json
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          git commit -m "相片改存自己的 Supabase 儲存區（Google 網址 2–4 週就過期）：改寫 index.html 與 CSV，詳見 candidate-results/photo-mirror-report.json"
+          for i in 1 2 3 4 5; do
+            git push && break
+            git pull --rebase origin DEV
+          done
+          git fetch origin QAS
+          git checkout -B QAS origin/QAS
+          git merge origin/DEV --ff-only
+          git push origin QAS
+      - name: Import the rewritten CSV into Supabase
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/import-restaurants.mjs
