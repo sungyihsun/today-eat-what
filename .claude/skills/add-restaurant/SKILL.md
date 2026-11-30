@@ -259,6 +259,18 @@ Supabase sync or deployed sites directly from here. Verify locally with the
 static file, trust the GitHub Actions run result for the Supabase side (step
 10), and ask the user to eyeball the deployed QAS site.
 
+## Google Places budget guard (since 2026-11-30)
+
+Every GitHub Actions step that holds `GOOGLE_PLACES_API_KEY` must also set
+`PYTHONPATH: ${{ github.workspace }}/scripts/places_guard` plus `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY`.
+`scripts/places_guard/sitecustomize.py` then counts every Places call (text_search / details / photo) against the
+monthly caps in `scripts/places_guard/limits.json` (deliberately below Google's free monthly usage) and aborts the
+job with `PlacesBudgetExceeded` when a cap or the per-run cap is hit; counters live in Supabase Storage
+(`ops/places-usage-YYYY-MM.json`). Fails closed if the counter is unreachable. A new workflow that calls Places
+without these three env vars is refused at the first call. Plan searches accordingly: a district costs roughly
+15 searches + 30 details + 90 photos, so ~900 searches/month is the ceiling. Commit workflow edits with
+`[skip ci]` — several workflows also trigger on edits to their own file.
+
 ## 11. Deploy: DEV → QAS (auto-syncs Supabase) → wait for user → PRD
 
 > **Photos must be mirrored (since 2026-11-30).** Google's photo URLs (`lh3.googleusercontent.com/...`) expire
