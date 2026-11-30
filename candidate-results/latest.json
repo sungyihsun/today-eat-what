@@ -313,27 +313,6 @@
   ],
   "area_label": "外埔"
  },
- "13185672766585742006": {
-  "place_id": "ChIJyZ_x5NARaTQRtqLiQIXr_LY",
-  "name": "台灣牛麵食館",
-  "address": "438台灣臺中市外埔區六分里六分路280巷33號",
-  "rating": 4.4,
-  "userRatingCount": 164,
-  "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
-  "googleMapsUri": "https://maps.google.com/?cid=13185672766585742006&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-  "location": {
-   "latitude": 24.3326036,
-   "longitude": 120.65693669999999
-  },
-  "types": [
-   "chinese_noodle_restaurant",
-   "restaurant",
-   "food",
-   "point_of_interest",
-   "establishment"
-  ],
-  "area_label": "外埔"
- },
  "11001892622194157685": {
   "place_id": "ChIJq6Rb7doRaTQRdajfogyTrpg",
   "name": "吉羊薯薯",
@@ -377,6 +356,27 @@
   ],
   "area_label": "外埔"
  },
+ "13929817197957507399": {
+  "place_id": "ChIJ09Q189ARaTQRR2liLvCmUME",
+  "name": "半斤小吃店",
+  "address": "438台灣臺中市外埔區六分里六分路278號",
+  "rating": 4.5,
+  "userRatingCount": 78,
+  "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+  "googleMapsUri": "https://maps.google.com/?cid=13929817197957507399&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "location": {
+   "latitude": 24.332297300000004,
+   "longitude": 120.6559225
+  },
+  "types": [
+   "taiwanese_restaurant",
+   "restaurant",
+   "food",
+   "point_of_interest",
+   "establishment"
+  ],
+  "area_label": "外埔"
+ },
  "7645707472703900344": {
   "place_id": "ChIJt1hNJGURaTQRuMoQD3ACG2o",
   "name": "元氣早午餐輕食 外埔店",
@@ -388,6 +388,27 @@
   "location": {
    "latitude": 24.332554299999998,
    "longitude": 120.6565181
+  },
+  "types": [
+   "breakfast_restaurant",
+   "restaurant",
+   "food",
+   "point_of_interest",
+   "establishment"
+  ],
+  "area_label": "外埔"
+ },
+ "11541232300808344642": {
+  "place_id": "ChIJBygr5tARaTQRQhTyJ6GxKqA",
+  "name": "好雅早午餐",
+  "address": "438台灣臺中市外埔區三崁里甲后路三段1039號",
+  "rating": 4.5,
+  "userRatingCount": 40,
+  "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+  "googleMapsUri": "https://maps.google.com/?cid=11541232300808344642&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "location": {
+   "latitude": 24.3319393,
+   "longitude": 120.65296570000001
   },
   "types": [
    "breakfast_restaurant",
@@ -411,27 +432,6 @@
    "longitude": 120.6521396
   },
   "types": [
-   "restaurant",
-   "point_of_interest",
-   "food",
-   "establishment"
-  ],
-  "area_label": "外埔"
- },
- "11541232300808344642": {
-  "place_id": "ChIJBygr5tARaTQRQhTyJ6GxKqA",
-  "name": "好雅早午餐",
-  "address": "438台灣臺中市外埔區三崁里甲后路三段1039號",
-  "rating": 4.5,
-  "userRatingCount": 40,
-  "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
-  "googleMapsUri": "https://maps.google.com/?cid=11541232300808344642&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-  "location": {
-   "latitude": 24.3319393,
-   "longitude": 120.65296570000001
-  },
-  "types": [
-   "breakfast_restaurant",
    "restaurant",
    "food",
    "point_of_interest",
@@ -504,27 +504,6 @@
   ],
   "area_label": "外埔"
  },
- "12931845558292568717": {
-  "place_id": "ChIJ4ezx3IwRaTQRjdo9-AQld7M",
-  "name": "Wishingvine coffee 許願藤精品咖啡",
-  "address": "43859台灣臺中市外埔區水美里水美路1號",
-  "rating": 5,
-  "userRatingCount": 145,
-  "priceLevel": "PRICE_LEVEL_MODERATE",
-  "googleMapsUri": "https://maps.google.com/?cid=12931845558292568717&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-  "location": {
-   "latitude": 24.3315324,
-   "longitude": 120.63951259999999
-  },
-  "types": [
-   "food_store",
-   "food",
-   "point_of_interest",
-   "store",
-   "establishment"
-  ],
-  "area_label": "外埔"
- },
  "14369376342063162129": {
   "place_id": "ChIJ74DkaRQQaTQREaOToKZHasc",
   "name": "韓氏小吃鵝肉店",
@@ -538,27 +517,6 @@
    "longitude": 120.63524929999998
   },
   "types": [
-   "restaurant",
-   "point_of_interest",
-   "food",
-   "establishment"
-  ],
-  "area_label": "外埔"
- },
- "18308369018495044260": {
-  "place_id": "ChIJRYmIW_EPaTQRpAoq1J5kFP4",
-  "name": "田園餐飲",
-  "address": "438台灣臺中市外埔區土城里土城路95-2號",
-  "rating": 4.3,
-  "userRatingCount": 39,
-  "priceLevel": "PRICE_LEVEL_MODERATE",
-  "googleMapsUri": "https://maps.google.com/?cid=18308369018495044260&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-  "location": {
-   "latitude": 24.3438181,
-   "longitude": 120.70576409999998
-  },
-  "types": [
-   "chinese_restaurant",
    "restaurant",
    "food",
    "point_of_interest",
@@ -580,8 +538,8 @@
   },
   "types": [
    "restaurant",
-   "point_of_interest",
    "food",
+   "point_of_interest",
    "establishment"
   ],
   "area_label": "外埔"
@@ -600,8 +558,8 @@
   },
   "types": [
    "restaurant",
-   "point_of_interest",
    "food",
+   "point_of_interest",
    "establishment"
   ],
   "area_label": "外埔"
@@ -649,6 +607,27 @@
   ],
   "area_label": "外埔"
  },
+ "12931845558292568717": {
+  "place_id": "ChIJ4ezx3IwRaTQRjdo9-AQld7M",
+  "name": "Wishingvine coffee 許願藤精品咖啡",
+  "address": "43859台灣臺中市外埔區水美里水美路1號",
+  "rating": 5,
+  "userRatingCount": 145,
+  "priceLevel": "PRICE_LEVEL_MODERATE",
+  "googleMapsUri": "https://maps.google.com/?cid=12931845558292568717&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "location": {
+   "latitude": 24.3315324,
+   "longitude": 120.63951259999999
+  },
+  "types": [
+   "food_store",
+   "food",
+   "point_of_interest",
+   "store",
+   "establishment"
+  ],
+  "area_label": "外埔"
+ },
  "8106834382922349169": {
   "place_id": "ChIJ4X-uFNMRaTQRcXoCX-tCgXA",
   "name": "呆呆&萌萌(預約制)",
@@ -686,8 +665,8 @@
    "snack_bar",
    "meal_takeaway",
    "restaurant",
-   "point_of_interest",
    "food",
+   "point_of_interest",
    "establishment"
   ],
   "area_label": "外埔"
@@ -724,48 +703,6 @@
    "longitude": 120.6371824
   },
   "types": [
-   "restaurant",
-   "food",
-   "point_of_interest",
-   "establishment"
-  ],
-  "area_label": "外埔"
- },
- "13929817197957507399": {
-  "place_id": "ChIJ09Q189ARaTQRR2liLvCmUME",
-  "name": "半斤小吃店",
-  "address": "438台灣臺中市外埔區六分里六分路278號",
-  "rating": 4.5,
-  "userRatingCount": 78,
-  "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
-  "googleMapsUri": "https://maps.google.com/?cid=13929817197957507399&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-  "location": {
-   "latitude": 24.332297300000004,
-   "longitude": 120.6559225
-  },
-  "types": [
-   "taiwanese_restaurant",
-   "restaurant",
-   "food",
-   "point_of_interest",
-   "establishment"
-  ],
-  "area_label": "外埔"
- },
- "12114533180418948164": {
-  "place_id": "ChIJj9VUzFARaTQRRPyN9r13H6g",
-  "name": "麵拾光",
-  "address": "438台灣臺中市外埔區大東里甲后路五段256號",
-  "rating": 4.8,
-  "userRatingCount": 26,
-  "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
-  "googleMapsUri": "https://maps.google.com/?cid=12114533180418948164&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
-  "location": {
-   "latitude": 24.343908600000002,
-   "longitude": 120.63554409999999
-  },
-  "types": [
-   "noodle_shop",
    "restaurant",
    "food",
    "point_of_interest",
@@ -815,23 +752,23 @@
   ],
   "area_label": "外埔"
  },
- "11744332714261945955": {
-  "place_id": "ChIJHVTfWAARaTQRYx6VJWFA_KI",
-  "name": "知味",
-  "address": "438台灣臺中市外埔區大同里重光路33-18號",
-  "rating": 4.4,
-  "userRatingCount": 103,
-  "priceLevel": null,
-  "googleMapsUri": "https://maps.google.com/?cid=11744332714261945955&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+ "12114533180418948164": {
+  "place_id": "ChIJj9VUzFARaTQRRPyN9r13H6g",
+  "name": "麵拾光",
+  "address": "438台灣臺中市外埔區大東里甲后路五段256號",
+  "rating": 4.8,
+  "userRatingCount": 26,
+  "priceLevel": "PRICE_LEVEL_INEXPENSIVE",
+  "googleMapsUri": "https://maps.google.com/?cid=12114533180418948164&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
   "location": {
-   "latitude": 24.3311682,
-   "longitude": 120.65208709999999
+   "latitude": 24.343908600000002,
+   "longitude": 120.63554409999999
   },
   "types": [
-   "chinese_restaurant",
+   "noodle_shop",
    "restaurant",
-   "point_of_interest",
    "food",
+   "point_of_interest",
    "establishment"
   ],
   "area_label": "外埔"
