@@ -1,0 +1,45 @@
+name: Places guard self-test
+
+# Trigger: commit candidate-results/places-guard-selftest-trigger.txt to DEV. Makes ONE Place Details call
+# (IDs-only field mask) through the budget guard and prints the stored monthly counters, to prove the guard
+# counts calls and persists them to Supabase Storage.
+on:
+  push:
+    branches: [DEV]
+    paths:
+      - candidate-results/places-guard-selftest-trigger.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: DEV
+      - name: One guarded call, then show counters
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+          PYTHONPATH: ${{ github.workspace }}/scripts/places_guard
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          d = json.load(open('candidate-results/fukuoka-nearby-details.json', encoding='utf-8'))
+          pid = next(iter(d.values()))['id']
+          req = urllib.request.Request(f"https://places.googleapis.com/v1/places/{pid}", headers={
+              "X-Goog-Api-Key": os.environ['GOOGLE_PLACES_API_KEY'], "X-Goog-FieldMask": "id"})
+          print("call result:", urllib.request.urlopen(req, timeout=20).status)
+          PY
+          python3 - <<'PY'
+          import json, os, urllib.request
+          sb, key = os.environ['SUPABASE_URL'].rstrip('/'), os.environ['SUPABASE_SERVICE_ROLE_KEY']
+          import datetime, zoneinfo
+          m = datetime.datetime.now(zoneinfo.ZoneInfo('America/Los_Angeles')).strftime('%Y-%m')
+          r = urllib.request.Request(f"{sb}/storage/v1/object/authenticated/ops/places-usage-{m}.json", headers={"Authorization": f"Bearer {key}", "apikey": key})
+          print("stored counters", m, urllib.request.urlopen(r, timeout=20).read().decode())
+          PY
