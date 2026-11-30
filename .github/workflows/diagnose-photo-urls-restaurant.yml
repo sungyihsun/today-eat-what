@@ -1,0 +1,52 @@
+name: Diagnose restaurant photo URLs
+
+# Trigger: commit candidate-results/photo-diagnose-trigger.txt to DEV. Probes ALL stored first-photo URLs
+# in the CSV (GET, first bytes only) and reports how many are dead, by URL type, so we can tell whether
+# photos expire between refreshes. Temporary.
+on:
+  push:
+    branches: [DEV]
+    paths:
+      - candidate-results/photo-diagnose-trigger.txt
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: DEV
+      - name: Probe URLs
+        run: |
+          python3 - <<'PY'
+          import csv, collections, urllib.request, concurrent.futures as cf, random
+          rows = list(csv.reader(open('supabase/restaurants-import.csv', encoding='utf-8')))
+          hdr = rows[0]; pi = hdr.index('photos'); ni = hdr.index('name')
+          def urls(r):
+              raw = r[pi]
+              return [p.strip('"') for p in raw[1:-1].split(',') if p] if raw.startswith('{') else []
+          items = [(r[ni], u) for r in rows[1:] for u in urls(r)[:1]]
+          def probe(it):
+              name, u = it
+              req = urllib.request.Request(u, method='GET', headers={'User-Agent': 'Mozilla/5.0'})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as resp:
+                      resp.read(1000); return (name, u, resp.status)
+              except urllib.error.HTTPError as e:
+                  return (name, u, e.code)
+              except Exception as e:
+                  return (name, u, 'ERR')
+          with cf.ThreadPoolExecutor(12) as ex:
+              res = list(ex.map(probe, items))
+          c = collections.Counter(s for _,_,s in res)
+          print('total', len(res), dict(c))
+          bad = [(n,u) for n,u,s in res if s != 200]
+          kinds = collections.Counter('grass-cs' if 'grass-cs' in u else 'place-photos' for _,u in bad)
+          print('dead by kind', dict(kinds))
+          random.seed(1)
+          for n,u in random.sample(bad, min(8, len(bad))): print('  DEAD', n, u[:90])
+          PY
