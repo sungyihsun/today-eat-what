@@ -261,6 +261,15 @@ static file, trust the GitHub Actions run result for the Supabase side (step
 
 ## 11. Deploy: DEV → QAS (auto-syncs Supabase) → wait for user → PRD
 
+> **Photos must be mirrored (since 2026-11-30).** Google's photo URLs (`lh3.googleusercontent.com/...`) expire
+> after ~2–4 weeks, so every new/changed entry carries a short-lived URL. Before (or right after) deploying new
+> restaurants, commit a fresh timestamp to `candidate-results/photo-mirror-trigger.txt` on DEV
+> (`date +%s > candidate-results/photo-mirror-trigger.txt`). The `mirror-photos-restaurant.yml` workflow copies
+> every still-Google-hosted photo into our public Supabase Storage bucket `restaurant-photos`, rewrites
+> `index.html` + the CSV, commits to DEV, fast-forwards QAS and imports the CSV. It never touches PRD.
+> Do it while the URLs are fresh (same day you fetched the details) — a URL that already returned 403 cannot
+> be mirrored and shows the category glyph instead.
+
 ```bash
 git add index.html supabase/restaurants-import.csv
 git commit -m "<describe what was added and why>"
